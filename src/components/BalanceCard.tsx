@@ -14,7 +14,7 @@ export default function BalanceCard({ balance }: BalanceCardProps) {
         <h2 className="balance-card__label">Available balance</h2>
         <button
           className="balance-card__toggle"
-          onClick={() => setShowBalance(prev => !prev)}
+          onClick={() => setShowBalance((prev) => !prev)}
           aria-label={showBalance ? 'Hide balance' : 'Show balance'}
         >
           {showBalance ? '👁️' : '🙈'}

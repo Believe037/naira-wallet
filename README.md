@@ -50,7 +50,7 @@ src/
 
 - **`Record<Filter, string>`** protects the tab labels. It requires a label for every filter. If I add a new type like 'pending' and forget its label, the build fails, so the mistake is caught before it reaches users.
 
-- **`What was hard`:**  A blue ring appeared on the active tab. It came from Vite's default index.css **(:focus outline)**, not my own styles.
+- **What was hard:**  A blue ring appeared on the active tab. It came from Vite's default index.css. "I kept it for keyboard users with :focus-visible".
 
 ## Roadmap
 

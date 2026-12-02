@@ -2,7 +2,7 @@
 
 A mobile-first wallet dashboard built with **React** and **TypeScript**, inspired by Nigerian fintech apps.
 
-🔗 **Live demo:** https://YOUR-SITE-NAME.netlify.app
+🔗 **Live demo:** https://naira-wallet-believe.netlify.app
 
 <img src="docs/screenshot.png" alt="Naira Wallet screenshot" width="320" />
 

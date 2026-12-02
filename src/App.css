@@ -1,3 +1,4 @@
+/* ---------- Design tokens ---------- */
 :root {
   --brand: #5b21b6;
   --brand-dark: #3b0f85;
@@ -11,86 +12,49 @@
   --radius: 16px;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+/* ---------- Reset & base ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
+html {
+  -webkit-text-size-adjust: 100%; /* stops iOS resizing text unexpectedly */
+}
 
 body {
+  display: block; /* cancels Vite's flex centring */
   font-family: 'Inter', system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);
-  display: block;           /* cancels Vite's flex centring */
+  -webkit-tap-highlight-color: transparent; /* removes grey flash on tap */
 }
 
-
-html {
-  -webkit-text-size-adjust: 100%;   /* stops iOS resizing text unexpectedly */
-}
-
-body {
-  -webkit-tap-highlight-color: transparent;  /* removes grey flash on tap */
-}
-
-/* Comfortable touch targets (aim for ~44px) */
-.tab {
-  min-height: 44px;
-}
-.balance-card__toggle {
-  width: 40px;
-  height: 40px;
-}
-
-/* Long descriptions shouldn't push the amount off-screen */
-.tx__info {
-  min-width: 0;
-  flex: 1;
-}
-.tx__desc {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.tx__amount {
-  margin-left: 12px;
-}
-
-/* Respect iPhone notch / home bar */
-.app {
-  padding-top: max(20px, env(safe-area-inset-top));
-  padding-bottom: max(32px, env(safe-area-inset-bottom));
-}
-
-/* Very small phones (e.g. 320px wide) */
-@media (max-width: 360px) {
-  .balance-card { padding: 20px 16px; }
-  .balance-card__amount { font-size: 1.6rem; }
-  .tab { font-size: 0.8rem; }
-}
-
+/* ---------- Layout ---------- */
 .app {
   max-width: 420px;
-  margin: 0 auto;
   min-height: 100vh;
-  padding: 20px 16px 32px;
+  margin: 0 auto;
+  padding: max(20px, env(safe-area-inset-top)) 16px
+    max(32px, env(safe-area-inset-bottom));
   background: var(--bg);
 }
 
-.balance-card__amount,
-.tx__amount {
-  font-variant-numeric: tabular-nums;
-}
-
-.app__title {
-  font-size: 1.25rem;
-  font-weight: 600;
+/* ---------- Greeting ---------- */
+.greeting {
   margin-bottom: 18px;
 }
+.greeting__label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.greeting__name {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
 
-.greeting { margin-bottom: 18px; }
-.greeting__label { font-size: 0.85rem; color: var(--muted); }
-.greeting__name  { font-size: 1.3rem; font-weight: 700; }
-
-
-/* Balance card */
+/* ---------- Balance card ---------- */
 .balance-card {
   background: linear-gradient(135deg, var(--brand), var(--brand-dark));
   color: #fff;
@@ -109,22 +73,23 @@ body {
   opacity: 0.8;
 }
 .balance-card__toggle {
+  width: 44px; 
+  height: 44px;
   background: rgba(255, 255, 255, 0.15);
   border: none;
   border-radius: 50%;
-  width: 34px;
-  height: 34px;
   font-size: 1rem;
   cursor: pointer;
 }
 .balance-card__amount {
-  font-size: 2rem;
-  font-weight: 700;
   margin-top: 10px;
+  font-size: clamp(1.6rem, 7vw, 2rem);
+  font-weight: 700;
   letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Tabs */
+/* ---------- Filter tabs ---------- */
 .tabs {
   display: flex;
   gap: 4px;
@@ -135,9 +100,9 @@ body {
 }
 .tab {
   flex: 1;
+  min-height: 44px; /* comfortable touch target */
   border: none;
   background: transparent;
-  padding: 9px 0;
   border-radius: 999px;
   font: inherit;
   font-size: 0.85rem;
@@ -153,7 +118,7 @@ body {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
 }
 
-/* Transactions */
+/* ---------- Transactions ---------- */
 .tx-list {
   list-style: none;
   background: var(--surface);
@@ -164,15 +129,41 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   padding: 14px 0;
   border-bottom: 1px solid var(--border);
 }
-.tx:last-child { border-bottom: none; }
-.tx__desc { font-size: 0.95rem; font-weight: 500; }
-.tx__date { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
-.tx__amount { font-size: 0.95rem; font-weight: 600; white-space: nowrap; }
-.tx__amount--in  { color: var(--green); }
-.tx__amount--out { color: var(--red); }
+.tx:last-child {
+  border-bottom: none;
+}
+.tx__info {
+  flex: 1;
+  min-width: 0; 
+}
+.tx__desc {
+  font-size: 0.95rem;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tx__date {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.tx__amount {
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.tx__amount--credit {
+  color: var(--green);
+}
+.tx__amount--debit {
+  color: var(--red);
+}
 
 .tx-empty {
   text-align: center;
@@ -181,35 +172,30 @@ body {
   padding: 32px 0;
 }
 
-.tx__amount--credit { color: var(--green); }
-.tx__amount--debit  { color: var(--red); }
-
-/* button fix */
-
-.tab:focus { outline: none; }
-
+/* ---------- Focus & press feedback ---------- */
+.tab:focus {
+  outline: none;
+}
 .tab:focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
-
 .balance-card__toggle:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
 
-
-/* tactile press feedback */
 .tab:active,
 .balance-card__toggle:active {
   transform: scale(0.96);
 }
 
-/* slightly smaller amount so large balances don't wrap on narrow phones */
-.balance-card__amount {
-  font-size: clamp(1.6rem, 7vw, 2rem);
+/* ---------- Very small phones ---------- */
+@media (max-width: 360px) {
+  .balance-card {
+    padding: 20px 16px;
+  }
+  .tab {
+    font-size: 0.8rem;
+  }
 }
-
-/* a subtle tinted circle icon is a good next step for rows */
-.tx { gap: 12px; }
-.tx__info { min-width: 0; }

@@ -15,7 +15,9 @@ export default function TransactionItem({ transaction }: TransactionItemProps) {
         <p className="tx__desc">{transaction.description}</p>
         <p className="tx__date">{formatDate(transaction.date)}</p>
       </div>
-      <p className={`tx__amount ${isCredit ? 'tx__amount--credit' : 'tx__amount--debit'}`}>
+      <p
+        className={`tx__amount ${isCredit ? 'tx__amount--credit' : 'tx__amount--debit'}`}
+      >
         {isCredit ? '+' : '-'}
         {formatNaira(transaction.amount)}
       </p>

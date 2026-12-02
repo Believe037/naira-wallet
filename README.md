@@ -1,75 +1,72 @@
-# React + TypeScript + Vite
+# Naira Wallet
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A mobile-first wallet dashboard built with **React** and **TypeScript**, inspired by Nigerian fintech apps.
 
-Currently, two official plugins are available:
+🔗 **Live demo:** https://YOUR-SITE-NAME.netlify.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+<img src="docs/screenshot.png" alt="Naira Wallet screenshot" width="320" />
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Available balance calculated from transaction history
+- Show/hide balance toggle (privacy mode)
+- Filter transactions: All, Money In, Money Out
+- Transactions sorted newest first, with human-friendly dates
+- Accurate naira formatting (₦1,250.00)
+- Time-based greeting
+- Mobile-first, accessible UI (keyboard focus states, ARIA labels, 44px touch targets)
 
-## Expanding the ESLint configuration
+## Tech stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- React 19 + TypeScript
+- Vite
+- CSS (custom properties, BEM naming)
+- ESLint + Prettier
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Getting started
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/Believe037/naira-wallet.git
+cd naira-wallet
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Project structure
 
 ```
+src/
+  components/   UI components (BalanceCard, FilterTabs, TransactionList, TransactionItem)
+  data/         Sample transaction data
+  utils/        Money and date helpers
+  types.ts      Shared TypeScript types
+```
+
+## What I learned
+
+- **Amounts are stored in kobo, not naira.** Computers can't represent decimals
+  like 0.1 exactly (0.1 + 0.2 gives 0.30000000000000004), so money maths on
+  decimals drifts. Whole numbers don't, so I store ₦150,000 as 15,000,000 kobo,
+  add and subtract integers, and only convert to naira when displaying it
+  (`formatNaira`).
+
+- **The visible list is derived, not stored in state.** The only state is the
+  selected `filter`. The filtered and sorted list is calculated from
+  `transactions` + `filter` on every render. Storing it in its own state would
+  create two sources of truth that I'd have to keep in sync (and a `useEffect`
+  to do it), and they could go out of date. Calculating it means it can never
+  be wrong.
+
+- **`Record<Filter, string>` makes TypeScript protect the labels.** It requires
+  an entry for every value in the `Filter` type. If I add a new filter such as
+  `'pending'` and forget its label, or mistype a key, the code won't compile.
+  So the compiler catches the mistake instead of the UI showing a blank tab.
+
+- **`What was hard` - A blue ring appeared on the active tab. It came from Vite's default index.css (the focus outline), not my own styles.
+
+## Roadmap
+
+- [ ] Fetch transactions from an API with loading and error states
+- [ ] Send Money form with validation and a confirmation step
+- [ ] Multiple pages with React Router
+- [ ] Unit tests with Vitest

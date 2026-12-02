@@ -44,13 +44,13 @@ src/
 
 ## What I learned
 
-- **`Money is stored in kobo, not naira`**. Computers store numbers in binary, and decimals like 0.1 can't be stored exactly (like 1/3 in decimal), so 0.1 + 0.2 gives 0.30000000000000004. Whole numbers are always exact, so I store ₦150,000 as 15,000,000 kobo and only convert to naira for display.
+- **Money is stored in kobo, not naira**. Computers store numbers in binary, and decimals like 0.1 can't be stored exactly (like 1/3 in decimal), so 0.1 + 0.2 gives 0.30000000000000004. Whole numbers are always exact, so I store ₦150,000 as 15,000,000 kobo and only convert to naira for display.
 
-- **`I would not store visible list`** in a state since it can be derived from already existing state. This allows less code and fewer errors, also syncing it with a useEffect causes an extra render.
+- **I would not store visible list** in a state since it can be derived from already existing state. This allows less code and fewer errors, also syncing it with a useEffect causes an extra render.
 
 - **`Record<Filter, string>`** protects the tab labels. It requires a label for every filter. If I add a new type like 'pending' and forget its label, the build fails, so the mistake is caught before it reaches users.
 
-- \*\*`What was hard` - A blue ring appeared on the active tab. It came from Vite's default index.css (the focus outline), not my own styles.
+- **`What was hard`:**  A blue ring appeared on the active tab. It came from Vite's default index.css **(:focus outline)**, not my own styles.
 
 ## Roadmap
 

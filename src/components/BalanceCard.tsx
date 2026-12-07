@@ -2,11 +2,20 @@ import { useState } from 'react';
 import { formatNaira } from '../utils/money';
 
 type BalanceCardProps = {
-  balance: number;
+  balance: number | null;
 };
 
 export default function BalanceCard({ balance }: BalanceCardProps) {
   const [showBalance, setShowBalance] = useState(true);
+  let displayBalance: string;
+
+  if (balance === null) {
+    displayBalance = '₦ ----';
+  } else if (!showBalance) {
+    displayBalance = '₦ ••••••';
+  } else {
+    displayBalance = formatNaira(balance);
+  }
 
   return (
     <div className="balance-card">
@@ -20,9 +29,7 @@ export default function BalanceCard({ balance }: BalanceCardProps) {
           {showBalance ? '👁️' : '🙈'}
         </button>
       </div>
-      <p className="balance-card__amount">
-        {showBalance ? formatNaira(balance) : '₦ ••••••'}
-      </p>
+      <p className="balance-card__amount">{displayBalance}</p>
     </div>
   );
 }

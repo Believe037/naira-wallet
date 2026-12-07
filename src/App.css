@@ -199,3 +199,44 @@ body {
     font-size: 0.8rem;
   }
 }
+
+
+/* Retry Button */
+
+/* Error state */
+.error-box {
+  background: #fdecec;
+  border: 1px solid #f5c2c3;
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  text-align: center;
+  color: var(--red);
+  font-size: 0.9rem;
+}
+
+.retry-button {
+  margin-top: 12px;
+  min-height: 44px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.2s ease;
+}
+
+.retry-button:hover {
+  background: var(--brand-dark);
+}
+
+.retry-button:active {
+  transform: scale(0.96);
+}
+
+.retry-button:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}

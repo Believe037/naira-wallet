@@ -23,30 +23,32 @@ function App() {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  const [ attempt, setAttempt ] = useState<number>(0);
+  const [attempt, setAttempt] = useState<number>(0);
 
   useEffect(() => {
-  let ignore = false;
+    let ignore = false;
 
-  const loadTransactions = async () => {
-    try {
-      const data = await fetchTransactions();
-      if (!ignore) setTransactions(data);
-    } catch (err) {
-      if (!ignore) {
-        setError(err instanceof Error ? err.message : 'An unknown error occurred');
+    const loadTransactions = async () => {
+      try {
+        const data = await fetchTransactions();
+        if (!ignore) setTransactions(data);
+      } catch (err) {
+        if (!ignore) {
+          setError(
+            err instanceof Error ? err.message : 'An unknown error occurred',
+          );
+        }
+      } finally {
+        if (!ignore) setIsLoading(false);
       }
-    } finally {
-      if (!ignore) setIsLoading(false);
-    }
-  };
+    };
 
-  loadTransactions();
+    loadTransactions();
 
-  return () => {
-    ignore = true;   // cleanup: "I'm being thrown away, ignore my results"
-  };
-}, [attempt]);
+    return () => {
+      ignore = true; // cleanup: "I'm being thrown away, ignore my results"
+    };
+  }, [attempt]);
 
   const filtered =
     filter === 'all'
@@ -71,10 +73,10 @@ function App() {
       </header>
       <BalanceCard balance={balance} />
       <FilterTabs current={filter} onChange={setFilter} />
-     
+
       {isLoading ? (
         <p>Loading transactions…</p>
-      ) : error ?  (
+      ) : error ? (
         <div className="error-box">
           <p role="alert">{error}</p>
           <button className="retry-button" type="button" onClick={handleRetry}>

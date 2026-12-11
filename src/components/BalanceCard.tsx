@@ -1,20 +1,12 @@
-import { useState, useEffect } from 'react';
 import { formatNaira } from '../utils/money';
+import { useLocalStorage } from '../hooks/useLocalStorage';
 
 type BalanceCardProps = {
   balance: number | null;
 };
 
 export default function BalanceCard({ balance }: BalanceCardProps) {
-  const [showBalance, setShowBalance] = useState(() => {
-    const saved = localStorage.getItem('showBalance');
-    if (saved === null) return true;
-    return saved === 'true';
-  });
-
-  useEffect(() => {
-    localStorage.setItem('showBalance', showBalance.toString());
-  }, [showBalance]);
+  const [showBalance, setShowBalance] = useLocalStorage('showBalance', true);
 
   let displayBalance: string;
 
@@ -32,7 +24,7 @@ export default function BalanceCard({ balance }: BalanceCardProps) {
         <h2 className="balance-card__label">Available balance</h2>
         <button
           className="balance-card__toggle"
-          type='button'
+          type="button"
           onClick={() => setShowBalance((prev) => !prev)}
           aria-label={showBalance ? 'Hide balance' : 'Show balance'}
         >

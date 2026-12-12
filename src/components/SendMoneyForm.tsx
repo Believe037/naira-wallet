@@ -47,7 +47,7 @@ const SendMoneyForm = () => {
           id="account"
           inputMode="numeric"
           maxLength={10}
-          placeholder="Account Number"
+          placeholder="Account number: 0123456789"
           value={accountNumber}
           onChange={(e) => setAccountNumber(e.target.value)}
         />
@@ -58,7 +58,7 @@ const SendMoneyForm = () => {
           type="text"
           id="amount"
           inputMode="decimal"
-          placeholder="Amount"
+          placeholder="Amount: e.g. 5,000.00"
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
         />
@@ -68,7 +68,7 @@ const SendMoneyForm = () => {
         <input
           type="text"
           id="narration"
-          placeholder="Narration"
+          placeholder="Narration: e.g. Rent (optional)"
           value={narration}
           onChange={(e) => setNarration(e.target.value)}
         />

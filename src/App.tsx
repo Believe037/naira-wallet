@@ -8,6 +8,7 @@ import { getBalance, sortByNewest } from './utils/money';
 import './App.css';
 import type { Transaction } from './types';
 import { fetchTransactions } from './api/transactions';
+import SendMoneyForm from './components/SendMoneyForm';
 
 function getGreeting(): string {
   const hour = new Date().getHours();
@@ -24,6 +25,7 @@ function App() {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState<number>(0);
+  const [showSendMoneyForm, setShowSendMoneyForm] = useState<boolean>(false);
 
   useEffect(() => {
     let ignore = false;
@@ -72,6 +74,14 @@ function App() {
         <h1 className="greeting__name">{USER_NAME}</h1>
       </header>
       <BalanceCard balance={balance} />
+      <button
+        type="button"
+        className="send-toggle"
+        onClick={() => setShowSendMoneyForm((prev) => !prev)}
+      >
+        {showSendMoneyForm ? '✕ Close' : '↗ Send money'}
+      </button>
+      {showSendMoneyForm && <SendMoneyForm />}
       <FilterTabs current={filter} onChange={setFilter} />
 
       {isLoading ? (

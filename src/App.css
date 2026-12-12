@@ -241,3 +241,144 @@ body {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
+
+/* Forms */
+
+/* Send money form */
+.send-money-form {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.send-money-form h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.send-money-form > p {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: -10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.field input,
+.field select {
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  font: inherit;
+  font-size: 1rem; /* 16px+ stops iPhones zooming in on focus */
+  color: var(--text);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.field input::placeholder {
+  color: var(--muted);
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--brand);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(91, 33, 182, 0.15);
+}
+
+/* Ready for Chunk 2: invalid fields and error messages */
+.field--error input,
+.field--error select {
+  border-color: var(--red);
+}
+
+.field__error {
+  font-size: 0.78rem;
+  color: var(--red);
+}
+
+.send-money-form button[type='submit'] {
+  min-height: 48px;
+  border: none;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 4px;
+  transition:
+    background 0.2s ease,
+    transform 0.1s ease;
+}
+
+.send-money-form button[type='submit']:hover {
+  background: var(--brand-dark);
+}
+
+.send-money-form button[type='submit']:active {
+  transform: scale(0.98);
+}
+
+.send-money-form button[type='submit']:disabled {
+  background: #c9c4da;
+  cursor: not-allowed;
+}
+
+.send-money-form button[type='submit']:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Send money toggle (below the balance card) */
+.send-toggle {
+  width: 100%;
+  min-height: 48px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1.5px solid var(--brand);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--brand);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+
+.send-toggle:hover {
+  background: var(--brand);
+  color: #fff;
+}
+
+.send-toggle:active {
+  transform: scale(0.98);
+}
+
+.send-toggle:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}

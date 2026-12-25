@@ -9,6 +9,8 @@ import './App.css';
 import type { Transaction } from './types';
 import { fetchTransactions } from './api/transactions';
 import SendMoneyForm from './components/SendMoneyForm';
+import BankBadge from './components/BankBadge';
+import AmountPicker from './components/AmountPicker';
 
 function getGreeting(): string {
   const hour = new Date().getHours();
@@ -73,6 +75,9 @@ function App() {
         <p className="greeting__label">{getGreeting()} 👋</p>
         <h1 className="greeting__name">{USER_NAME}</h1>
       </header>
+      {/* <BankBadge bankName="GTBank" isVerified={true} /> */}
+      {/* <BankBadge bankName="OPay" /> */}
+      {/* <AmountPicker /> */}
       <BalanceCard balance={balance} />
       <button
         type="button"
@@ -81,7 +86,9 @@ function App() {
       >
         {showSendMoneyForm ? '✕ Close' : '↗ Send money'}
       </button>
-      {showSendMoneyForm && <SendMoneyForm />}
+      {showSendMoneyForm && (
+        <SendMoneyForm balanceInKobo={getBalance(transactions)} />
+      )}
       <FilterTabs current={filter} onChange={setFilter} />
 
       {isLoading ? (

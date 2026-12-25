@@ -1,14 +1,42 @@
 import { useState } from 'react';
 
-const SendMoneyForm = () => {
+const SendMoneyForm = ({ balanceInKobo }: { balanceInKobo: number }) => {
   const [bank, setBank] = useState('');
   const [accountNumber, setAccountNumber] = useState('');
   const [amount, setAmount] = useState('');
   const [narration, setNarration] = useState('');
+  const [submitted, setSubmitted] = useState<boolean>(false);
+
+  let bankError = '';
+  if (bank === '') {
+    bankError = 'Please select a bank';
+  }
+
+  let accountNumberError = '';
+  if (accountNumber.length !== 10) {
+    accountNumberError = 'Account number must be 10 digits';
+  }
+
+  let amountError = '';
+  const naira = Number(amount);
+
+  if (amount === '') {
+    amountError = 'Please enter an amount';
+  } else if (Number.isNaN(naira)  || naira <= 0) {
+    amountError = 'Amount must be a valid number';
+  } else if (Math.round(naira * 100) > balanceInKobo) {
+    amountError = 'Insufficient balance';
+  }
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const amountInKobo = Math.round(parseFloat(amount) * 100); // Convert Naira to Kobo
+    setSubmitted(true);
+
+    if (bankError !== '' || accountNumberError !== '' || amountError !== '') {
+      return;
+    }
+
+    const amountInKobo = Math.round(naira * 100);
     console.log('Send Money Form Submitted:', {
       bank,
       accountNumber,
@@ -30,7 +58,7 @@ const SendMoneyForm = () => {
           value={bank}
           onChange={(e) => setBank(e.target.value)}
         >
-          <option value="">Select Bank</option>
+          <option value="">Select a bank</option>
           <option value="access">Access Bank</option>
           <option value="first">First Bank</option>
           <option value="gtbank">GTBank</option>
@@ -39,6 +67,10 @@ const SendMoneyForm = () => {
           <option value="uba">UBA</option>
           <option value="zenith">Zenith Bank</option>
         </select>
+
+        {submitted && bankError !== '' && (
+          <p className="field__error">{bankError}</p>
+        )}
       </div>
       <div className="field">
         <label htmlFor="account">Account Number</label>
@@ -49,8 +81,11 @@ const SendMoneyForm = () => {
           maxLength={10}
           placeholder="Account number: 0123456789"
           value={accountNumber}
-          onChange={(e) => setAccountNumber(e.target.value)}
+          onChange={(e) => setAccountNumber(e.target.value.replace(/\D/g, ''))}
         />
+        {submitted && accountNumberError !== '' && (
+          <p className="field__error">{accountNumberError}</p>
+        )}
       </div>
       <div className="field">
         <label htmlFor="amount">Amount (₦)</label>
@@ -60,8 +95,9 @@ const SendMoneyForm = () => {
           inputMode="decimal"
           placeholder="Amount: e.g. 5,000.00"
           value={amount}
-          onChange={(e) => setAmount(e.target.value)}
+          onChange={(e) => setAmount(e.target.value.replace(/,/g, ''))}
         />
+        {submitted && amountError !== '' && (<p className="field__error">{amountError}</p>)}
       </div>
       <div className="field">
         <label htmlFor="narration">Narration</label>

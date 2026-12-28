@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { formatNaira } from '../utils/money';
 
 const SendMoneyForm = ({ balanceInKobo }: { balanceInKobo: number }) => {
   const [bank, setBank] = useState('');
@@ -6,6 +7,7 @@ const SendMoneyForm = ({ balanceInKobo }: { balanceInKobo: number }) => {
   const [amount, setAmount] = useState('');
   const [narration, setNarration] = useState('');
   const [submitted, setSubmitted] = useState<boolean>(false);
+  const [step, setStep] = useState<'form' | 'confirm'>('form');
 
   let bankError = '';
   if (bank === '') {
@@ -19,12 +21,13 @@ const SendMoneyForm = ({ balanceInKobo }: { balanceInKobo: number }) => {
 
   let amountError = '';
   const naira = Number(amount);
+  const amountInKobo = Math.round(naira * 100);
 
   if (amount === '') {
     amountError = 'Please enter an amount';
-  } else if (Number.isNaN(naira)  || naira <= 0) {
+  } else if (Number.isNaN(naira) || naira <= 0) {
     amountError = 'Amount must be a valid number';
-  } else if (Math.round(naira * 100) > balanceInKobo) {
+  } else if (amountInKobo > balanceInKobo) {
     amountError = 'Insufficient balance';
   }
 
@@ -36,14 +39,25 @@ const SendMoneyForm = ({ balanceInKobo }: { balanceInKobo: number }) => {
       return;
     }
 
-    const amountInKobo = Math.round(naira * 100);
-    console.log('Send Money Form Submitted:', {
-      bank,
-      accountNumber,
-      amountInKobo,
-      narration,
-    });
+    setStep('confirm');
   };
+
+  if (step === 'confirm') {
+    return (
+      <div className="send-money-form">
+        <h2>Confirm transfer</h2>
+        <p>
+          You're about to send {formatNaira(amountInKobo)} to {accountNumber} at{' '}
+          {bank}.
+        </p>
+        {narration !== '' && <p>Narration: {narration}</p>}
+        <button type="button" onClick={() => setStep('form')}>
+          Edit
+        </button>
+        <button type="button">Confirm &amp; Send</button>
+      </div>
+    );
+  }
 
   return (
     <form className="send-money-form" onSubmit={handleSubmit}>
@@ -59,13 +73,13 @@ const SendMoneyForm = ({ balanceInKobo }: { balanceInKobo: number }) => {
           onChange={(e) => setBank(e.target.value)}
         >
           <option value="">Select a bank</option>
-          <option value="access">Access Bank</option>
-          <option value="first">First Bank</option>
-          <option value="gtbank">GTBank</option>
-          <option value="moniepoint">Moniepoint</option>
-          <option value="opay">OPay</option>
-          <option value="uba">UBA</option>
-          <option value="zenith">Zenith Bank</option>
+          <option value="Access Bank">Access Bank</option>
+          <option value="First Bank">First Bank</option>
+          <option value="GTBank">GTBank</option>
+          <option value="Moniepoint">Moniepoint</option>
+          <option value="OPay">OPay</option>
+          <option value="UBA">UBA</option>
+          <option value="Zenith Bank">Zenith Bank</option>
         </select>
 
         {submitted && bankError !== '' && (
@@ -97,7 +111,9 @@ const SendMoneyForm = ({ balanceInKobo }: { balanceInKobo: number }) => {
           value={amount}
           onChange={(e) => setAmount(e.target.value.replace(/,/g, ''))}
         />
-        {submitted && amountError !== '' && (<p className="field__error">{amountError}</p>)}
+        {submitted && amountError !== '' && (
+          <p className="field__error">{amountError}</p>
+        )}
       </div>
       <div className="field">
         <label htmlFor="narration">Narration</label>
